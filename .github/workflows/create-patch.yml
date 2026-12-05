@@ -1,0 +1,43 @@
+name: 建立 Discuz! X 補丁
+
+on:
+  workflow_dispatch:
+    inputs:
+      old_url:
+        description: 舊版本 ZIP 的直接下載網址
+        required: true
+        type: string
+      new_url:
+        description: 新版本 ZIP 的直接下載網址
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  create-patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 取得專案程式
+        uses: actions/checkout@v4
+
+      - name: 設定 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 產生補丁
+        env:
+          OLD_URL: ${{ inputs.old_url }}
+          NEW_URL: ${{ inputs.new_url }}
+        run: python3 DiscuzPatchCreator.py --old-url "$OLD_URL" --new-url "$NEW_URL"
+
+      - name: 上傳補丁 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discuz-patch
+          path: patch_*.zip
+          if-no-files-found: error
+          retention-days: 14
