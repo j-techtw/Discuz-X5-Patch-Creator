@@ -2,6 +2,8 @@
 
 DiscuzPatchCreator 是一款在 macOS 上執行的 Python 命令列工具，可比較兩個 Discuz! X 安裝包（ZIP）的差異，並將新增或變更的檔案整理成補丁包，協助將舊版本升級至新版本。
 
+本專案另附 Windows 批次檔版本 `DiscuzPatchCreator.bat`。原始 BAT 工具由[作者於 Discuz! 論壇分享](https://www.dismall.com/thread-29302-1-1.html)，適用於 Windows；本專案的 Python 腳本則適用於 macOS。
+
 ## 功能
 
 - 透過下載網址取得舊版與新版 Discuz! X ZIP 安裝包。
