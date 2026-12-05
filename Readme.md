@@ -40,9 +40,9 @@ python3 DiscuzPatchCreator.py --old-url "舊版本 ZIP 下載網址" --new-url "
 
 1. 開啟 repository 的 **Actions** 頁面，選擇「建立 Discuz! X 補丁」工作流程。
 2. 按 **Run workflow**，輸入舊版與新版 ZIP 的直接下載網址後執行。
-3. 工作完成後，在該次執行頁面的 **Artifacts** 區下載 `discuz-patch`，解壓後即可取得補丁 ZIP。
+3. 工作完成後，開啟該次執行建立的 GitHub Release，下載其中的補丁 ZIP。
 
-Artifact 預設保留 14 天。工作流程使用 GitHub 託管的 Ubuntu runner；公開 repository 的標準 runner 使用免費，仍受 GitHub 平台的工作時間及 Artifact 保留限制。
+每次執行會建立獨立 Release，補丁 ZIP 作為 Release 附件保存。GitHub 每個 Release 最多可有 1,000 個附件，單一附件須小於 2 GiB；Release 附件總容量與下載頻寬沒有總量上限。工作流程使用 GitHub 託管的 Ubuntu runner；公開 repository 的標準 runner使用免費，仍受 GitHub 平台的工作時間限制。
 
 | 參數 | 說明 |
 |------|------|

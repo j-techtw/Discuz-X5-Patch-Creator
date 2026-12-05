@@ -13,7 +13,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   create-patch:
@@ -34,10 +34,19 @@ jobs:
           NEW_URL: ${{ inputs.new_url }}
         run: python3 DiscuzPatchCreator.py --old-url "$OLD_URL" --new-url "$NEW_URL"
 
-      - name: 上傳補丁 Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: discuz-patch
-          path: patch_*.zip
-          if-no-files-found: error
-          retention-days: 14
+      - name: 發布補丁 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD_URL: ${{ inputs.old_url }}
+          NEW_URL: ${{ inputs.new_url }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          old_name="$(basename "${OLD_URL%%\?*}")"
+          new_name="$(basename "${NEW_URL%%\?*}")"
+          old_label="${old_name%.zip}"
+          new_label="${new_name%.zip}"
+          tag="patch-${RUN_NUMBER}-${RUN_ATTEMPT}"
+          gh release create "$tag" patch_*.zip \
+            --title "Discuz! X 補丁：${old_label} → ${new_label}" \
+            --notes "由 GitHub Actions 自動產生。\n\n舊版本：${OLD_URL}\n\n新版本：${NEW_URL}"
